@@ -17,6 +17,10 @@ SIMBA is a deep learning framework that leverages heterogeneous graph neural net
 - Support for various loss functions and optimization strategies
 - Flexible data handling for microbial community data
 
+## Model Checkpoints
+
+The pre-trained model checkpoints are available at [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15521581.svg)](https://doi.org/10.5281/zenodo.15521581)
+
 ## Requirements
 
 - Python 3.10+

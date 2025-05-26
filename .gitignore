@@ -52,3 +52,4 @@ Thumbs.db
 checkpoints/
 wandb/ 
 checkpoints_sweep_resumed/
+model_checkpoints
