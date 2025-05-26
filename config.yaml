@@ -1,0 +1,128 @@
+general:
+  seed: 42
+  num_gpus: 1
+  precision: bf16-mixed
+  compile: false
+
+model:
+  encoder:
+    d_model: 768  # Using the larger value from sweep config
+    num_layers: 3
+    num_heads: 12  # Will be automatically determined based on d_model
+    dropout: 0.2
+  edge_drop: 0.2  # Using middle value from sweep config
+  feature_mask: 0.1  # Using middle value from sweep config
+
+data:
+  data_dir: "/home/aac/Mohammad/GNN/MetaBiome/data"
+  num_workers: 4
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  shuffle: true
+  use_test_data: true
+  sample_fraction: 1.0
+  similarity_threshold: 0.85  # From sweep config
+
+training:
+  gradient_clip_val: 1.0
+  gradient_clip_algorithm: "norm"
+  loss:
+    presence:
+      name: "BCEWithLogitsLoss"
+    abundance:
+      name: "HuberLoss"
+      delta: 1.0
+    rank:
+      name: "MarginRankingLoss"
+      margin: 0.1
+    flux:
+      name: "MSELoss"
+  stages:
+    ssl:
+      epochs: 50  # From sweep config
+      batch_size: 256  # From sweep config
+      accumulate_grad_batches: 1
+      optimizer:
+        lr: 1.0e-3
+        weight_decay: 1e-4
+        betas: [0.9, 0.98]
+      scheduler:
+        name: "OneCycleLR"
+        max_lr: 2e-3
+        pct_start: 0.1
+        div_factor: 5
+        final_div_factor: 100
+      loss:
+        contrastive:
+          weight: 1.0
+        presence:
+          weight: 1.0
+        abundance:
+          weight: 1.0
+        flux:
+          weight: 0.0
+        rank:
+          weight: 0.1
+    supervised:
+      epochs: 40  # From sweep config
+      batch_size: 4  # From sweep config
+      accumulate_grad_batches: 1
+      optimizer:
+        lr: 5e-4
+        weight_decay: 1e-4
+        betas: [0.9, 0.98]
+      scheduler:
+        name: "OneCycleLR"
+        max_lr: 1e-3
+        pct_start: 0.1
+        div_factor: 5
+        final_div_factor: 100
+      loss:
+        contrastive:
+          weight: 0.0
+        presence:
+          weight: 1.0
+        abundance:
+          weight: 1.0
+        flux:
+          weight: 1.0
+        rank:
+          weight: 0.2
+    finetune:
+      epochs: 25  # From sweep config
+      batch_size: 1  # From sweep config
+      accumulate_grad_batches: 1
+      optimizer:
+        lr: 1e-4
+        weight_decay: 1e-4
+        betas: [0.9, 0.98]
+      scheduler:
+        name: "ConstantLR"
+        factor: 1.0
+        total_iters: 1
+      loss:
+        contrastive:
+          weight: 0.0
+        presence:
+          weight: 1.0
+        abundance:
+          weight: 1.0
+        flux:
+          weight: 0.0
+        rank:
+          weight: 0.1  # Using middle value from sweep config
+
+checkpointing:
+  dirpath: "checkpoints"
+  filename: "{epoch}-{val_abundance_r2:.2f}_resumed"
+  monitor: "val_abundance_r2"
+  mode: "max"
+  save_top_k: 1
+  save_last: true
+
+early_stopping:
+  monitor: "val_abundance_r2"
+  patience: 5
+  mode: "max"
+  min_delta: 0.01 

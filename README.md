@@ -1,0 +1,53 @@
+# MetaBiome
+
+A Graph Neural Network (GNN) based approach for analyzing and predicting microbial community interactions and dynamics.
+
+## Overview
+
+MetaBiome is a deep learning framework that leverages heterogeneous graph neural networks to model complex interactions within microbial communities. The project implements a multi-stage training approach including self-supervised learning, supervised learning, and fine-tuning stages.
+
+## Features
+
+- Heterogeneous Graph Neural Network architecture
+- Multi-stage training pipeline:
+  - Self-supervised learning
+  - Supervised learning
+  - Fine-tuning
+- Integration with Weights & Biases for experiment tracking
+- Support for various loss functions and optimization strategies
+- Flexible data handling for microbial community data
+
+## Requirements
+
+- Python 3.10+
+- PyTorch
+- PyTorch Lightning
+- Weights & Biases
+- Other dependencies (see requirements.txt)
+
+## Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/MetaBiome.git
+cd MetaBiome
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+## Usage
+
+The project can be run using the training script with Weights & Biases integration:
+
+```bash
+python train_wandb_sweep.py
+```
+
+## License
+
+[Add your chosen license here]
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request. 

@@ -1,0 +1,4 @@
+python train_from_checkpoint.py \
+    --config config.yaml \
+    --checkpoint /home/aac/Mohammad/GNN/MetaBiome/checkpoints/MetaBiomeX-768D-16H-0.2ED-0.05FM-0.85ST/supervised/MetaBiomeX-768D-16H-0.2ED-0.05FM-0.85ST-supervised-epoch=0-supervised_val_abundance_r2=-2.77.ckpt \
+    --stage finetune

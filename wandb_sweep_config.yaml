@@ -1,0 +1,64 @@
+program: train_wandb_sweep.py
+method: bayes
+name: microbiome_gnn_sweep
+metric:
+  goal: maximize
+  name: val_abundance_r2
+parameters:
+  general.precision:
+    value: bf16-mixed
+  
+  general.compile:
+    value: false
+  
+  general.num_gpus:
+    value: 1  # Each job uses 1 GPU
+  
+  model.encoder.d_model:
+    values: [768] #[128, 256,512]
+  
+  model.edge_drop:
+    values: [0.1, 0.2, 0.3] #[0.1, 0.2, 0.3]
+  
+  model.feature_mask:
+    values: [0.05,0.1,0.2]
+  
+  training.stages.ssl.batch_size:
+    value: 256  # Increased from 1
+  
+  training.stages.supervised.batch_size:
+    value: 4  # Increased from 1
+  
+  training.stages.finetune.batch_size:
+    value: 1  # Increased from 1
+  
+  training.stages.ssl.epochs:
+    value: 50 #50
+  
+  training.stages.supervised.epochs:
+    value: 40 #40
+  
+  training.stages.finetune.epochs:
+    value: 40 #25
+
+  training.stages.finetune.loss.rank.weight: # Added stage-specific sweep parameter for finetune rank weight
+    values: [0, 0.1] #[0.0, 0.05, 0.1, 0.2]
+
+  training.accumulate_grad_batches:
+    value: 1  # Reduced from 4 since we increased batch size
+
+  data.similarity_threshold: # Added new sweep parameter
+    value: 0.85 #[0.1, 0.3, 0.5, 0.7]
+
+# Auto-terminate under-performing runs
+early_terminate:
+  type: hyperband
+  min_iter: 40
+  eta: 10
+
+# Maximum number of runs
+run_cap: 8
+
+#    ./run_wandb_sweep.sh --checkpoint ./checkpoints/MetaBiomeX-768D-16H-0.2ED-0.05FM-0.85ST/ssl/MetaBiomeX-768D-16H-0.2ED-0.05FM-0.85ST-ssl-epoch=0-ssl_val_emb_norm=24.6306.ckpt --starting_stage supervised 
+
+# ./run_wandb_sweep.sh --checkpoint /home/aac/Mohammad/GNN/MetaBiome/checkpoints_sweep_resumed/MBXe-D768-H12-ED0.2-FM0.05-ST0.85-RankW0-Sweepnkrnu54m-SUPERVISED/supervised/MBXe-D768-H12-ED0.2-FM0.05-ST0.85-RankW0-Sweepnkrnu54m-SUPERVISED-supervised-Sweepnkrnu54m-epoch=34-supervised_val_abundance_r2_all=0.9520.ckpt --starting_stage finetune
