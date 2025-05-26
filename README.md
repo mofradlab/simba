@@ -46,7 +46,7 @@ python train_wandb_sweep.py
 
 ## License
 
-[Add your chosen license here]
+This project is licensed under the Creative Commons Attribution 4.0 International License - see the [LICENSE](LICENSE) file for details.
 
 ## Contributing
 
