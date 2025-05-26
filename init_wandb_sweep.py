@@ -7,7 +7,7 @@ def main():
     parser = argparse.ArgumentParser(description='Initialize a WandB sweep')
     parser.add_argument('--config', type=str, default='wandb_sweep_config.yaml', 
                         help='Path to the sweep configuration file')
-    parser.add_argument('--project', type=str, default='MetaBiomeX',
+    parser.add_argument('--project', type=str, default='SIMBA',
                         help='WandB project name')
     parser.add_argument('--entity', type=str, default='mypersonalteam',
                         help='WandB entity/username')

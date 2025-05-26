@@ -1,14 +1,14 @@
-# MetaBiome
+# SIMBA-GNN
 
-A Graph Neural Network (GNN) based approach for analyzing and predicting microbial community interactions and dynamics.
+We introduce SIMBA, a graph neural network enhanced with metabolic simulations, accurately predicting gut microbial abundances and uncovering cross-feeding interactions (Spearman ρ = 0.85).
 
 ## Overview
 
-MetaBiome is a deep learning framework that leverages heterogeneous graph neural networks to model complex interactions within microbial communities. The project implements a multi-stage training approach including self-supervised learning, supervised learning, and fine-tuning stages.
+SIMBA is a deep learning framework that leverages heterogeneous graph neural networks to model complex interactions within microbial communities. The project implements a multi-stage training approach including self-supervised learning, supervised learning, and fine-tuning stages.
 
 ## Features
 
-- Heterogeneous Graph Neural Network architecture
+- Heterogeneous Edge-Aware Graph Neural Network architecture
 - Multi-stage training pipeline:
   - Self-supervised learning
   - Supervised learning

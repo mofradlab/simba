@@ -16,7 +16,7 @@ from models.hetero_gnn.data_module import HeteroGraphDataModule
 
 def train_model_with_wandb():
     # Initialize a wandb run first
-    wandb_run = wandb.init(project="MetaBiomeX", entity="mypersonalteam")
+    wandb_run = wandb.init(project="SIMBA-GNN", entity="mypersonalteam")
     
     # Get hyperparameters managed by wandb
     config = wandb.config
@@ -28,7 +28,7 @@ def train_model_with_wandb():
     feature_mask_val = config['model.feature_mask']
     similarity_threshold_val = config['data.similarity_threshold']
 
-    run_name = f"MetaBiomeX-{d_model_val}D-{num_heads_val}H-{edge_drop_val}ED-{feature_mask_val}FM-{similarity_threshold_val}ST"
+    run_name = f"SIMBA-{d_model_val}D-{num_heads_val}H-{edge_drop_val}ED-{feature_mask_val}FM-{similarity_threshold_val}ST"
     
     # Update the run name
     wandb_run.name = run_name
