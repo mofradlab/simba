@@ -2,6 +2,8 @@
 
 We introduce SIMBA, a graph neural network enhanced with metabolic simulations, accurately predicting gut microbial abundances and uncovering cross-feeding interactions (Spearman ρ = 0.85).
 
+The code and details for mechanistic simulations are available at: [https://github.com/javadamn/SIMBA-GNN/]
+
 ## Overview
 
 SIMBA is a deep learning framework that leverages heterogeneous graph neural networks to model complex interactions within microbial communities. The project implements a multi-stage training approach including self-supervised learning, supervised learning, and fine-tuning stages.
