@@ -7,6 +7,7 @@ The code and details for mechanistic simulations are available at: [https://gith
 ## Overview
 
 SIMBA is a deep learning framework that leverages heterogeneous graph neural networks to model complex interactions within microbial communities. The project implements a multi-stage training approach including self-supervised learning, supervised learning, and fine-tuning stages.
+![Cross-feeding overview](SIMBA.png)
 
 ## Features
 
