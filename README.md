@@ -1,4 +1,5 @@
-# SIMBA-GNN markdown<br>[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.1101%2F2025.05.27.656377-orange)](https://doi.org/10.1101/2025.05.27.656377)<br>
+# SIMBA-GNN 
+<br>[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.1101%2F2025.05.27.656377-orange)](https://doi.org/10.1101/2025.05.27.656377)<br>
 
 We introduce SIMBA, a graph neural network enhanced with metabolic simulations, accurately predicting gut microbial abundances and uncovering cross-feeding interactions (Spearman ρ = 0.85).
 
