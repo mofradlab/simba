@@ -50,7 +50,22 @@ The project can be run using the training script with Weights & Biases integrati
 ```bash
 python train_wandb_sweep.py
 ```
+## Citation
 
+If you use **SIMBA-GNN** in your research or software, please cite the following preprint:
+
+```bibtex
+@article{Parsa2025.05.27.656377,
+  author       = {Parsa, Mohammad S. and Aminian-Dehkordi, Javad and Mofrad, Mohammad},
+  title        = {{SIMBA-GNN}: Simulation-augmented Microbiome Abundance Graph Neural Network},
+  journal      = {bioRxiv},
+  year         = {2025},
+  elocation-id = {2025.05.27.656377},
+  doi          = {10.1101/2025.05.27.656377},
+  url          = {https://www.biorxiv.org/content/early/2025/05/28/2025.05.27.656377},
+  publisher    = {Cold Spring Harbor Laboratory}
+}
+```
 ## License
 
 This project is licensed under the Creative Commons Attribution 4.0 International License - see the [LICENSE](LICENSE) file for details.
